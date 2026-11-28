@@ -70,15 +70,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 카카오톡 상담 버튼 클릭을 GA4 이벤트로 기록 (악기·버튼 위치별 집계용)
+// 카카오톡 상담 버튼 클릭을 악기별 GA4 이벤트로 기록 (kakao_click_trumpet / kakao_click_trombone)
 const KAKAO_INSTRUMENTS = { sXsxBhui: 'trumpet', s3RNm6ui: 'trombone' };
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a[href*="open.kakao.com"]');
   if (!link || typeof gtag !== 'function') return;
   const key = Object.keys(KAKAO_INSTRUMENTS).find((k) => link.href.includes(k));
+  const instrument = key ? KAKAO_INSTRUMENTS[key] : 'unknown';
   const section = link.closest('section[id]');
-  gtag('event', 'kakao_consult_click', {
-    instrument: key ? KAKAO_INSTRUMENTS[key] : 'unknown',
+  gtag('event', `kakao_click_${instrument}`, {
+    instrument,
     button_location: section ? section.id : 'unknown',
     button_text: link.textContent.trim(),
     transport_type: 'beacon'
