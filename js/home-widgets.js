@@ -104,28 +104,6 @@ async function renderHomeReviews() {
   }).join('');
 }
 
-async function renderHomeBlog() {
-  const el = document.getElementById('homeBlogList');
-  if (!el) return;
-  const items = await fetchList('blog');
-  if (items === null) {
-    el.innerHTML = `<div class="empty-state">지금은 글을 불러올 수 없습니다.</div>`;
-    return;
-  }
-  if (!items.length) {
-    el.innerHTML = `<div class="empty-state">아직 등록된 글이 없습니다.</div>`;
-    return;
-  }
-  el.innerHTML = items.slice(0, HOME_PREVIEW_COUNT).map((item) => `
-    <a class="blog-item" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">
-      <div class="blog-item-title">${escapeHtml(item.title)}</div>
-      <div class="blog-item-meta">${formatDate(item.pubDate)}</div>
-      <div class="blog-item-desc">${escapeHtml(item.description)}</div>
-    </a>
-  `).join('');
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   renderHomeReviews();
-  renderHomeBlog();
 });
