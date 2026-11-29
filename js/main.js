@@ -70,17 +70,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 카카오톡 상담 버튼 클릭을 악기별 GA4 이벤트로 기록 (kakao_click_trumpet / kakao_click_trombone)
-const KAKAO_INSTRUMENTS = { sXsxBhui: 'trumpet', s3RNm6ui: 'trombone' };
+// 카카오톡 상담 버튼 클릭을 GA4 이벤트로 기록
+// (kakao_click_trumpet / kakao_click_trombone: 강사 오픈채팅, kakao_click_channel: 브라스레슨 채널)
+const KAKAO_INSTRUMENTS = { sXsxBhui: 'trumpet', s3RNm6ui: 'trombone', _EVleX: 'channel' };
 document.addEventListener('click', (e) => {
-  const link = e.target.closest('a[href*="open.kakao.com"]');
+  const link = e.target.closest('a[href*="open.kakao.com"], a[href*="pf.kakao.com"]');
   if (!link || typeof gtag !== 'function') return;
   const key = Object.keys(KAKAO_INSTRUMENTS).find((k) => link.href.includes(k));
   const instrument = key ? KAKAO_INSTRUMENTS[key] : 'unknown';
   const section = link.closest('section[id]');
   gtag('event', `kakao_click_${instrument}`, {
     instrument,
-    button_location: section ? section.id : 'unknown',
+    button_location: section ? section.id : (link.closest('header') ? 'header' : 'unknown'),
     button_text: link.textContent.trim(),
     transport_type: 'beacon'
   });
